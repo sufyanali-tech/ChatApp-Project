@@ -1,21 +1,16 @@
-import jwt from "jsonwebtoken";
-import User from "../models/User.js";
+const jwt = require("jsonwebtoken");
+const JWT_SECRET = process.env.JWT_SECRET || "super_secret_chatapp_key_2026";
 
-const protect = async (req, res, next) => {
-  const header = req.headers.authorization;
-  const token = header?.startsWith("Bearer ") ? header.split(" ")[1] : null;
-  if (!token) return res.status(401).json({ message: "Not logged in" });
+const auth = (req, res, next) => {
+  const token = req.headers.authorization?.split(" ")[1];
+  if (!token) return res.status(401).json({ message: "Unauthorized" });
 
   try {
-    const { userId } = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(userId);
-    if (!user) return res.status(401).json({ message: "User not found" });
-
-    req.user = user;   // ab agle controller ko pata hai ke kaun hai
+    req.user = jwt.verify(token, JWT_SECRET);
     next();
   } catch {
-    res.status(401).json({ message: "Invalid or expired token" });
+    res.status(401).json({ message: "Invalid token" });
   }
 };
 
-export default protect;
+module.exports = auth;
