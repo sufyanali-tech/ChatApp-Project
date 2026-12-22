@@ -2,7 +2,8 @@ import mongoose from "mongoose";
 
 // OTP sent to Gmail during profile setup (your extra verification)
 const emailOtpSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, unique: true },
+  user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  username: { type: String, lowercase: true, trim: true },
   email: { type: String, required: true, lowercase: true, trim: true }, // the email being verified
   codeHash: { type: String, required: true },
   attempts: { type: Number, default: 0 },

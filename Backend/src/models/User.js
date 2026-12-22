@@ -3,7 +3,8 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema(
   {
     // ---- Identity (phone is the primary identity, like WhatsApp) ----
-    phone: { type: String, required: true, unique: true }, // +923001234567
+    // phone: { type: String, required: true, unique: true },
+    phone: { type: String, unique: true, sparse: true }, // +923001234567
 
     // ---- Your extra identity: username + Gmail (set in profile setup) ----
     username: {
