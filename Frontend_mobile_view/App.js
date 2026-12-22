@@ -15,7 +15,7 @@ import { sendOTP, verifyOTP } from "./src/config/api";
 
 export default function App() {
   const [screen, setScreen] = useState("phone");
-  const [phoneNumber, setPhoneNumb er] = useState("");
+  const [phoneNumber, setPhoneNumb] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
