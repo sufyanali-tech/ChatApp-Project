@@ -1,14 +1,16 @@
-require("dotenv").config();
-const express = require("express");
-const http = require("http");
-const mongoose = require("mongoose");
-const cors = require("cors");
-const { Server } = require("socket.io");
+import dotenv from "dotenv";
+dotenv.config();
 
-const authRoutes = require("./routes/authRoutes");
-const userRoutes = require("./routes/userRoutes");
-const chatRoutes = require("./routes/chatRoutes");
-const socketHandler = require("./sockets/socketHandler"); // sockets folder mein move kar sakte hain
+import express from "express";
+import http from "http";
+import mongoose from "mongoose";
+import cors from "cors";
+import { Server } from "socket.io";
+
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
+import socketHandler from "./sockets/socketHandler.js";
 
 const app = express();
 app.use(cors());

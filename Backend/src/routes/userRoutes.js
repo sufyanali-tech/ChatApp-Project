@@ -1,18 +1,18 @@
-const express = require("express");
-const User = require("../models/User");
-const auth = require("../middleware/authMiddleware");
+import express from "express";
+import User from "../models/User.js";
+import auth from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // Profile Setup
 router.post("/profile", auth, async (req, res) => {
-  const { name, profilePic, profilePicPrivacy } = req.body;
+  const { name, avatar, profilePhoto } = req.body;
   const user = await User.findByIdAndUpdate(
     req.user.id,
     {
       name,
-      profilePic: profilePic || "",
-      profilePicPrivacy: profilePicPrivacy || "everyone",
+      avatar: avatar || "",
+      "privacy.profilePhoto": profilePhoto || "everyone",
       isProfileComplete: true,
     },
     { new: true }
@@ -40,9 +40,9 @@ router.get("/search", auth, async (req, res) => {
       name: user.name || user.username || user.phone,
       phone: user.phone,
       username: user.username,
-      profilePic: user.profilePicPrivacy === "everyone" ? user.profilePic : "",
+      profilePic: user.privacy?.profilePhoto === "everyone" ? user.avatar || "" : "",
     },
   });
 });
 
-module.exports = router;
+export default router;
